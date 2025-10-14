@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  goal: one
+  amount_cents: 1
+  occurred_on: 2025-10-12
+
+two:
+  goal: two
+  amount_cents: 1
+  occurred_on: 2025-10-12

@@ -1,0 +1,152 @@
+/* src/index.css */
+/* Import a pleasant UI font and set up base variables and styles. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+/* stylelint: disable at-rule-no-unknown for Tailwind directives */
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */
+
+:root {
+	--bg:  #0f172a; /* dark slate */
+	--card-bg: #0b1220;
+	--muted: #94a3b8;
+	--text: #e6eef8;
+	--surface: #0b1220;
+	--accent: #6366f1; /* indigo-500 */
+	--accent-600: #4f46e5;
+	--border: #1f2937;
+	--card-border: #111827;
+}
+
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background-color: var(--bg);
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Component primitives used by the app */
+@layer components {
+	.container {
+		max-width: 72rem;
+		margin-left: auto;
+		margin-right: auto;
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
+	}
+
+	.card {
+		background-color: var(--card-bg);
+		border: 1px solid var(--card-border);
+		box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+		border-radius: 12px;
+		padding: 1.25rem;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 0.9rem;
+		border-radius: 10px;
+		background: linear-gradient(180deg, var(--accent), var(--accent-600));
+		color: white;
+		font-weight: 600;
+		border: none;
+		cursor: pointer;
+	}
+
+.mb-4 {
+  margin-bottom: 1rem !important;
+}
+.mr-2 {
+  margin-right: 0.5rem !important;
+}
+.mr-1 {
+  margin-right: 1rem !important;
+}
+.mt-5 {
+  margin-top: 1.25rem !important;
+}
+.mt-6 {
+  margin-top: 1.5rem !important;
+}
+.mt-2 {
+  margin-top: 0.5rem !important;
+}
+.mt-1 {
+  margin-top: 0.25rem !important;
+}
+	.btn-secondary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.45rem 0.8rem;
+		border-radius: 10px;
+		background: transparent;
+		color: var(--text);
+		border: 1px solid var(--border);
+		cursor: pointer;
+	}
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    background: #dc2626; /* red-600 */
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+
+	.input, .select, .textarea {
+		background: transparent;
+		color: var(--text);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 0.5rem 0.75rem;
+			box-sizing: border-box;
+			max-width: 100%;
+	}
+
+	.input:focus, .select:focus, .textarea:focus {
+		outline: none;
+		box-shadow: 0 6px 20px rgba(79,70,229,0.12);
+		border-color: var(--accent-600);
+	}
+
+	.table { width: 100%; font-size: 0.95rem; border-collapse: collapse; }
+	.th { text-align: left; border-bottom: 1px solid rgba(255,255,255,0.04); font-weight: 700; color: var(--muted); padding-bottom: 0.6rem; }
+	.td { border-bottom: 1px solid rgba(255,255,255,0.03); padding: 0.6rem 0; }
+
+	.h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; color: white; }
+	.section-title { font-size: 1.0625rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+	:root {
+		--bg: #ffffff;
+		--card-bg: #ffffff;
+		--muted:#6b7280;
+		--text: #0f172a;
+		--surface: #ffffff;
+		--accent: #6366f1;
+		--accent-600: #4f46e5;
+		--border: #e6e9ef;
+		--card-border: #e6e9ef;
+	}
+	body { background-color: var(--bg); color: var(--text); }
+}
+
